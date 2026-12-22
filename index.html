@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Username Hunter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:white;font-family:Arial;padding:22px}
+.container{max-width:500px;margin:40px auto;background:#151923;padding:24px;border-radius:18px}
+h1{text-align:center;color:#7c9cff}
+p{text-align:center;color:#aaa}
+select,button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:9px;font-size:16px}
+select{background:#252c3a;color:white}
+button{background:#526fff;color:white;font-weight:bold}
+.result{background:#242a36;padding:13px;margin:9px 0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+a{color:#8faaff}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>USERNAME HUNTER</h1>
+<p>Instagram Username Generator</p>
+
+<label>طول اليوزر</label>
+<select id="len">
+<option value="3">ثلاثي</option>
+<option value="4" selected>رباعي</option>
+</select>
+
+<label>عدد اليوزرات</label>
+<select id="count">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+
+<button onclick="generate()">اصطاد اليوزرات</button>
+<div id="results"></div>
+</div>
+
+<script>
+function generate(){
+ const len=+document.getElementById('len').value;
+ const count=+document.getElementById('count').value;
+ const chars='abcdefghijklmnopqrstuvwxyz0123456789';
+ const results=document.getElementById('results');
+ results.innerHTML='';
+ let used=new Set();
+
+ while(used.size<count){
+  let name='';
+  for(let i=0;i<len;i++){
+   name+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  used.add(name);
+ }
+
+ used.forEach(name=>{
+  let div=document.createElement('div');
+  div.className='result';
+  let span=document.createElement('strong');
+  span.textContent='@'+name;
+  let btn=document.createElement('button');
+  btn.textContent='نسخ';
+  btn.style.width='70px';
+  btn.onclick=()=>navigator.clipboard.writeText(name);
+  div.append(span,btn);
+  results.appendChild(div);
+  let link=document.createElement('a');
+  link.href='https://www.instagram.com/'+name+'/';
+  link.target='_blank';
+  link.textContent='افتح الحساب للتحقق';
+  results.appendChild(link);
+  results.appendChild(document.createElement('br'));
+ });
+}
+</script>
+</body>
+</html>
